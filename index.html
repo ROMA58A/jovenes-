@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Don Bosco Connect - Cloud Version</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --db-red: #CB333B;
+            --db-grey: #425563;
+            --db-blue: #005696;
+            --db-yellow: #FFD100;
+            --bg: #f8fafc;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* --- PANTALLA DE LOGIN --- */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--db-red) 0%, var(--db-blue) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .login-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 2rem;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- INTERFAZ PRINCIPAL --- */
+        #main-app { display: none; padding-bottom: 120px; }
+
+        .app-header {
+            background: var(--db-red);
+            color: white;
+            padding: 2rem 1rem 4rem;
+            text-align: center;
+            border-bottom: 4px solid var(--db-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container { 
+            max-width: 600px; 
+            margin: -2.5rem auto 0; 
+            padding: 0 1rem; 
+            position: relative;
+            z-index: 110;
+        }
+
+        .glass-card { 
+            background: white; 
+            border-radius: 1.5rem; 
+            padding: 1.5rem; 
+            margin-bottom: 1.25rem; 
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        h3 { display: flex; align-items: center; gap: 10px; margin-top: 0; color: var(--db-grey); }
+
+        input, select, textarea { 
+            width: 100%; padding: 0.8rem 1rem; margin: 0.5rem 0 1rem; 
+            border-radius: 0.75rem; border: 1.5px solid #cbd5e1; 
+            font-family: 'Outfit'; font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus { outline: none; border-color: var(--db-blue); }
+
+        .btn-main {
+            background: var(--db-red); color: white; border: none;
+            padding: 1rem; border-radius: 1rem; width: 100%;
+            font-weight: 800; font-size: 1rem; cursor: pointer; 
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-main:active { transform: scale(0.98); }
+
+        /* --- LISTA DE JÓVENES --- */
+        .joven-item {
+            background: #ffffff; padding: 1.25rem; border-radius: 1rem;
+            margin-bottom: 1rem; border: 1px solid #e2e8f0;
+        }
+
+        .btn-asist {
+            flex: 1; padding: 12px; border-radius: 10px; border: 2px solid #f1f5f9;
+            background: #f8fafc; font-weight: 600; cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-asist.active-llego { background: #dcfce7; border-color: #22c55e; color: #166534; }
+        .btn-asist.active-falto { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+        /* --- NAVEGACIÓN --- */
+        .nav-bar {
+            position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 500px; background: var(--db-grey); 
+            padding: 0.75rem; border-radius: 2rem; 
+            display: flex; justify-content: space-around;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .nav-item { 
+            color: rgba(255,255,255,0.4); font-size: 1.5rem; 
+            cursor: pointer; padding: 0.5rem 1rem; border-radius: 1rem;
+            transition: all 0.3s;
+        }
+        .nav-item.active { color: var(--db-yellow); background: rgba(255,255,255,0.1); }
+
+        .hidden { display: none; }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .tab-content:not(.hidden) { animation: slideUp 0.4s ease forwards; }
+    </style>
+</head>
+<body>
+
+<div id="login-screen">
+    <div class="login-card">
+        <div style="background: #fff5f5; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <i class="fas fa-user-shield fa-2x" style="color: var(--db-red);"></i>
+        </div>
+        <h2 style="margin:0; font-weight: 800;">Don Bosco</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 2rem;">Acceso a Base de Datos Cloud</p>
+        
+        <input type="text" id="user" placeholder="Usuario">
+        <input type="password" id="pass" placeholder="Contraseña">
+        
+        <button class="btn-main" id="loginBtn" onclick="checkLogin()">CONECTAR</button>
+        <p id="error-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 1rem; display: none; font-weight: 600;">⚠️ Datos incorrectos o error de red</p>
+    </div>
+</div>
+
+<div id="main-app">
+    <header class="app-header">
+        <h1 style="margin:0; font-size: 1.75rem;">Don Bosco Connect</h1>
+        <div style="display: inline-block; background: rgba(0,0,0,0.2); padding: 4px 12px; border-radius: 20px; margin-top: 8px;">
+            <small id="fecha-actual" style="font-weight: 600; text-transform: capitalize;"></small>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="tab-lista" class="tab-content">
+            <div class="glass-card">
+                <h3><i class="fas fa-clipboard-check" style="color: var(--db-red);"></i> Pase de Lista</h3>
+                <div id="cont-asistencia" style="margin-bottom: 1.5rem;">Cargando jóvenes...</div>
+                
+                <h4 style="margin-bottom: 5px;">Bitácora del día</h4>
+                <textarea id="acta-martes" rows="4" placeholder="¿Qué acuerdos o temas se trataron hoy?"></textarea>
+                <button class="btn-main" id="saveAsistBtn" onclick="guardarAsistencia()">
+                    <i class="fas fa-cloud-upload-alt"></i> SUBIR A LA NUBE
+                </button>
+            </div>
+        </div>
+
+        <div id="tab-finanzas" class="tab-content hidden">
+            <div class="glass-card" style="background: var(--db-blue); color: white; text-align: center; border: none;">
+                <p style="margin:0; opacity: 0.8; font-weight: 300;">Saldo en tiempo real</p>
+                <h2 id="saldo-total" style="font-size: 2.5rem; margin: 0.5rem 0;">$0.00</h2>
+            </div>
+            <div class="glass-card">
+                <h3><i class="fas fa-exchange-alt"></i> Nuevo Movimiento</h3>
+                <select id="f-tipo">
+                    <option value="ingreso">🟢 Entrada / Ahorro</option>
+                    <option value="egreso">🔴 Salida / Gasto</option>
+                </select>
+                <input type="number" id="f-monto" placeholder="Monto 0.00" step="0.01">
+                <input type="text" id="f-detalle" placeholder="Descripción">
+                <button class="btn-main" style="background: var(--db-blue)" onclick="addFinanza()">REGISTRAR</button>
+            </div>
+        </div>
+
+        <div id="tab-grupo" class="tab-content hidden">
+            <div class="glass-card">
+                <h3><i class="fas fa-user-plus"></i> Registrar Joven</h3>
+                <input id="j-nombre" placeholder="Nombre completo">
+                <input id="j-wa" type="tel" placeholder="WhatsApp">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px">
+                    <input id="j-edad" type="number" placeholder="Edad">
+                    <input id="j-cumple" type="date">
+                </div>
+                <button class="btn-main" style="background: var(--db-grey)" onclick="addJoven()">GUARDAR</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-item active" onclick="switchTab('tab-lista', this)"><i class="fas fa-list-ul"></i></div>
+        <div class="nav-item" onclick="switchTab('tab-finanzas', this)"><i class="fas fa-wallet"></i></div>
+        <div class="nav-item" onclick="switchTab('tab-grupo', this)"><i class="fas fa-user-friends"></i></div>
+        <div class="nav-item" onclick="logout()"><i class="fas fa-power-off"></i></div>
+    </nav>
+</div>
+
+<script>
+    const API_URL = "https://api2-5-kyaf.onrender.com"; 
+    let jovenesData = [];
+    let asistenciaEstado = {}; // Guardará {id_joven: {asistio: 1/0, motivo: ""}}
+
+    // --- LOGIN ---
+    async function checkLogin() {
+        const u = document.getElementById('user').value;
+        const p = document.getElementById('pass').value;
+        const btn = document.getElementById('loginBtn');
+        const error = document.getElementById('error-msg');
+
+        if(!u || !p) return alert("Completa los campos");
+        btn.disabled = true;
+        btn.innerText = "CONECTANDO...";
+
+        try {
+            const res = await fetch(`${API_URL}/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ usuario: u, password: p })
+            });
+            const data = await res.json();
+
+            if(data.success) {
+                document.getElementById('login-screen').style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = "none";
+                    document.getElementById('main-app').style.display = "block";
+                    inicializarApp();
+                }, 500);
+            } else {
+                error.style.display = "block";
+                btn.disabled = false;
+                btn.innerText = "CONECTAR";
+            }
+        } catch (err) {
+            alert("Error de conexión con el servidor");
+            btn.disabled = false;
+        }
+    }
+
+    function inicializarApp() {
+        const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('fecha-actual').innerText = new Date().toLocaleDateString('es-ES', opciones);
+        cargarJovenes();
+        actualizarSaldo();
+    }
+
+    function switchTab(id, el) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById(id).classList.remove('hidden');
+        el.classList.add('active');
+    }
+
+    // --- GESTIÓN JÓVENES ---
+    async function cargarJovenes() {
+        try {
+            const res = await fetch(`${API_URL}/jovenes`);
+            jovenesData = await res.json();
+            renderAsistencia();
+        } catch (e) { console.error(e); }
+    }
+
+    function renderAsistencia() {
+        const cont = document.getElementById('cont-asistencia');
+        cont.innerHTML = jovenesData.map(j => `
+            <div class="joven-item">
+                <div style="font-weight: 600; margin-bottom: 10px;">${j.nombre}</div>
+                <div style="display:flex; gap:10px;">
+                    <button onclick="marcar(${j.id_joven}, 1, this)" class="btn-asist">LLEGÓ</button>
+                    <button onclick="marcar(${j.id_joven}, 0, this)" class="btn-asist">FALTÓ</button>
+                </div>
+                <input type="text" id="motivo-${j.id_joven}" placeholder="Motivo de falta..." style="display:none; margin-top: 10px;">
+            </div>
+        `).join('');
+    }
+
+    function marcar(id, asistio, btn) {
+        asistenciaEstado[id] = { asistio: asistio, motivo: "" };
+        const parent = btn.parentElement;
+        parent.querySelectorAll('button').forEach(b => b.classList.remove('active-llego', 'active-falto'));
+        btn.classList.add(asistio ? 'active-llego' : 'active-falto');
+        document.getElementById(`motivo-${id}`).style.display = asistio ? "none" : "block";
+    }
+
+    async function guardarAsistencia() {
+        const acta = document.getElementById('acta-martes').value;
+        const ids = Object.keys(asistenciaEstado);
+        
+        if(ids.length === 0) return alert("Marca la asistencia primero");
+
+        const asistenciasDetalle = ids.map(id => ({
+            id_joven: id,
+            asistio: asistenciaEstado[id].asistio,
+            motivo: document.getElementById(`motivo-${id}`).value || ""
+        }));
+
+        const payload = {
+            acta: acta,
+            total_asistentes: asistenciasDetalle.filter(a => a.asistio === 1).length,
+            asistencias: asistenciasDetalle
+        };
+
+        const btn = document.getElementById('saveAsistBtn');
+        btn.disabled = true;
+        btn.innerText = "SUBIENDO...";
+
+        try {
+            const res = await fetch(`${API_URL}/asistencia`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if(res.ok) {
+                alert("🚀 Datos guardados en la nube");
+                location.reload();
+            }
+        } catch(e) { alert("Error al guardar"); }
+    }
+
+    // --- FINANZAS ---
+    async function addFinanza() {
+        const monto = document.getElementById('f-monto').value;
+        const desc = document.getElementById('f-detalle').value;
+        if(!monto || !desc) return alert("Completa los datos");
+
+        const payload = {
+            tipo: document.getElementById('f-tipo').value,
+            monto: monto,
+            descripcion: desc
+        };
+
+        await fetch(`${API_URL}/finanzas`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        actualizarSaldo();
+        document.getElementById('f-monto').value = "";
+        document.getElementById('f-detalle').value = "";
+        alert("💰 Registrado");
+    }
+
+    async function actualizarSaldo() {
+        try {
+            const res = await fetch(`${API_URL}/finanzas`);
+            const data = await res.json();
+            let saldo = 0;
+            data.forEach(f => saldo += (f.tipo === 'ingreso' ? parseFloat(f.monto) : -parseFloat(f.monto)));
+            document.getElementById('saldo-total').innerText = `$${saldo.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
+        } catch(e) {}
+    }
+
+    async function addJoven() {
+        const payload = {
+            nombre: document.getElementById('j-nombre').value,
+            whatsapp: document.getElementById('j-wa').value,
+            edad: document.getElementById('j-edad').value,
+            fecha_nacimiento: document.getElementById('j-cumple').value
+        };
+        await fetch(`${API_URL}/jovenes`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        alert("✅ Registrado");
+        cargarJovenes();
+    }
+
+    function logout() { if(confirm("¿Cerrar sesión?")) location.reload(); }
+</script>
+
+</body>
+</html>
