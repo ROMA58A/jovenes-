@@ -1,167 +1,189 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Don Bosco Connect - Cloud Version</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --db-red: #CB333B;
-            --db-grey: #425563;
-            --db-blue: #005696;
-            --db-yellow: #FFD100;
-            --bg: #f8fafc;
-            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Don Bosco Connect - Cloud Version</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+<style>
+:root {
+    --db-red: #CB333B;
+    --db-grey: #425563;
+    --db-blue: #005696;
+    --db-yellow: #FFD100;
+    --bg: #f8fafc;
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
 
-        body { 
-            font-family: 'Outfit', sans-serif; 
-            background: var(--bg); 
-            margin: 0; 
-            color: #1e293b;
-            line-height: 1.5;
-        }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        /* --- PANTALLA DE LOGIN --- */
-        #login-screen {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, var(--db-red) 0%, var(--db-blue) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            padding: 20px;
-            transition: opacity 0.5s ease;
-        }
+body { 
+    font-family: 'Outfit', sans-serif; 
+    background: var(--bg); 
+    margin: 0; 
+    color: #1e293b;
+    line-height: 1.5;
+}
 
-        .login-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 2rem;
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        }
+/* --- PANTALLAS DE ACCESO (LOGIN/REGISTRO) --- */
+.auth-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+    transition: opacity 0.5s ease;
+}
 
-        /* --- INTERFAZ PRINCIPAL --- */
-        #main-app { display: none; padding-bottom: 120px; }
+#login-screen { background: linear-gradient(135deg, var(--db-red) 0%, var(--db-blue) 100%); }
+#register-screen { background: linear-gradient(135deg, var(--db-blue) 0%, #002d50 100%); display: none; }
 
-        .app-header {
-            background: var(--db-red);
-            color: white;
-            padding: 2rem 1rem 4rem;
-            text-align: center;
-            border-bottom: 4px solid var(--db-yellow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+.login-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 2rem;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
 
-        .container { 
-            max-width: 600px; 
-            margin: -2.5rem auto 0; 
-            padding: 0 1rem; 
-            position: relative;
-            z-index: 110;
-        }
+/* --- INTERFAZ PRINCIPAL --- */
+#main-app { display: none; padding-bottom: 120px; }
 
-        .glass-card { 
-            background: white; 
-            border-radius: 1.5rem; 
-            padding: 1.5rem; 
-            margin-bottom: 1.25rem; 
-            box-shadow: var(--card-shadow);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-        }
+.app-header {
+    background: var(--db-red);
+    color: white;
+    padding: 2rem 1rem 4rem;
+    text-align: center;
+    border-bottom: 4px solid var(--db-yellow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-        h3 { display: flex; align-items: center; gap: 10px; margin-top: 0; color: var(--db-grey); }
+.container { 
+    max-width: 600px; 
+    margin: -2.5rem auto 0; 
+    padding: 0 1rem; 
+    position: relative;
+    z-index: 110;
+}
 
-        input, select, textarea { 
-            width: 100%; padding: 0.8rem 1rem; margin: 0.5rem 0 1rem; 
-            border-radius: 0.75rem; border: 1.5px solid #cbd5e1; 
-            font-family: 'Outfit'; font-size: 1rem;
-            transition: border-color 0.2s;
-        }
+.glass-card { 
+    background: white; 
+    border-radius: 1.5rem; 
+    padding: 1.5rem; 
+    margin-bottom: 1.25rem; 
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
 
-        input:focus { outline: none; border-color: var(--db-blue); }
+h3 { display: flex; align-items: center; gap: 10px; margin-top: 0; color: var(--db-grey); }
 
-        .btn-main {
-            background: var(--db-red); color: white; border: none;
-            padding: 1rem; border-radius: 1rem; width: 100%;
-            font-weight: 800; font-size: 1rem; cursor: pointer; 
-            transition: all 0.2s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+input, select, textarea { 
+    width: 100%; padding: 0.8rem 1rem; margin: 0.5rem 0 1rem; 
+    border-radius: 0.75rem; border: 1.5px solid #cbd5e1; 
+    font-family: 'Outfit'; font-size: 1rem;
+    transition: border-color 0.2s;
+}
 
-        .btn-main:active { transform: scale(0.98); }
+input:focus { outline: none; border-color: var(--db-blue); }
 
-        /* --- LISTA DE JÓVENES --- */
-        .joven-item {
-            background: #ffffff; padding: 1.25rem; border-radius: 1rem;
-            margin-bottom: 1rem; border: 1px solid #e2e8f0;
-        }
+.btn-main {
+    background: var(--db-red); color: white; border: none;
+    padding: 1rem; border-radius: 1rem; width: 100%;
+    font-weight: 800; font-size: 1rem; cursor: pointer; 
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
 
-        .btn-asist {
-            flex: 1; padding: 12px; border-radius: 10px; border: 2px solid #f1f5f9;
-            background: #f8fafc; font-weight: 600; cursor: pointer;
-            transition: all 0.2s;
-        }
+.btn-main:active { transform: scale(0.98); }
 
-        .btn-asist.active-llego { background: #dcfce7; border-color: #22c55e; color: #166534; }
-        .btn-asist.active-falto { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+/* --- LISTA DE JÓVENES --- */
+.joven-item {
+    background: #ffffff; padding: 1.25rem; border-radius: 1rem;
+    margin-bottom: 1rem; border: 1px solid #e2e8f0;
+}
 
-        /* --- NAVEGACIÓN --- */
-        .nav-bar {
-            position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
-            width: 92%; max-width: 500px; background: var(--db-grey); 
-            padding: 0.75rem; border-radius: 2rem; 
-            display: flex; justify-content: space-around;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
-            z-index: 1000;
-        }
+.btn-asist {
+    flex: 1; padding: 12px; border-radius: 10px; border: 2px solid #f1f5f9;
+    background: #f8fafc; font-weight: 600; cursor: pointer;
+    transition: all 0.2s;
+}
 
-        .nav-item { 
-            color: rgba(255,255,255,0.4); font-size: 1.5rem; 
-            cursor: pointer; padding: 0.5rem 1rem; border-radius: 1rem;
-            transition: all 0.3s;
-        }
-        .nav-item.active { color: var(--db-yellow); background: rgba(255,255,255,0.1); }
+.btn-asist.active-llego { background: #dcfce7; border-color: #22c55e; color: #166534; }
+.btn-asist.active-falto { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
 
-        .hidden { display: none; }
+/* --- NAVEGACIÓN --- */
+.nav-bar {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    width: 92%; max-width: 500px; background: var(--db-grey); 
+    padding: 0.75rem; border-radius: 2rem; 
+    display: flex; justify-content: space-around;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
 
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .tab-content:not(.hidden) { animation: slideUp 0.4s ease forwards; }
-    </style>
+.nav-item { 
+    color: rgba(255,255,255,0.4); font-size: 1.5rem; 
+    cursor: pointer; padding: 0.5rem 1rem; border-radius: 1rem;
+    transition: all 0.3s;
+}
+.nav-item.active { color: var(--db-yellow); background: rgba(255,255,255,0.1); }
+
+.hidden { display: none; }
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.tab-content:not(.hidden) { animation: slideUp 0.4s ease forwards; }
+</style>
 </head>
 <body>
 
-<div id="login-screen">
+<!-- LOGIN -->
+<div id="login-screen" class="auth-screen">
     <div class="login-card">
         <div style="background: #fff5f5; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
             <i class="fas fa-user-shield fa-2x" style="color: var(--db-red);"></i>
         </div>
         <h2 style="margin:0; font-weight: 800;">Don Bosco</h2>
         <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 2rem;">Acceso a Base de Datos Cloud</p>
-        
         <input type="text" id="user" placeholder="Usuario">
         <input type="password" id="pass" placeholder="Contraseña">
-        
         <button class="btn-main" id="loginBtn" onclick="checkLogin()">CONECTAR</button>
         <p id="error-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 1rem; display: none; font-weight: 600;">⚠️ Datos incorrectos o error de red</p>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+            ¿No tienes cuenta? <a href="#" onclick="toggleAuth('register')" style="color: var(--db-red); font-weight: 600; text-decoration: none;">Regístrate aquí</a>
+        </p>
     </div>
 </div>
 
+<!-- REGISTER -->
+<div id="register-screen" class="auth-screen">
+    <div class="login-card">
+        <div style="background: #e1effe; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <i class="fas fa-user-plus fa-2x" style="color: var(--db-blue);"></i>
+        </div>
+        <h2 style="margin:0; font-weight: 800;">Crear Usuario</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 2rem;">Únete a la plataforma cloud</p>
+        <input type="text" id="reg-user" placeholder="Nombre de usuario">
+        <input type="password" id="reg-pass" placeholder="Contraseña">
+        <button class="btn-main" id="regBtn" onclick="ejecutarRegistro()" style="background: var(--db-blue);">REGISTRARSE</button>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+            ¿Ya tienes cuenta? <a href="#" onclick="toggleAuth('login')" style="color: var(--db-blue); font-weight: 600; text-decoration: none;">Inicia Sesión</a>
+        </p>
+    </div>
+</div>
+
+<!-- APP PRINCIPAL -->
 <div id="main-app">
     <header class="app-header">
         <h1 style="margin:0; font-size: 1.75rem;">Don Bosco Connect</h1>
@@ -171,19 +193,26 @@
     </header>
 
     <div class="container">
+
+        <!-- --- PASE DE LISTA --- -->
         <div id="tab-lista" class="tab-content">
             <div class="glass-card">
-                <h3><i class="fas fa-clipboard-check" style="color: var(--db-red);"></i> Pase de Lista</h3>
+                <h3><i class="fas fa-calendar-check" style="color: var(--db-red);"></i> Pase de Lista</h3>
+
+                <label for="fecha-asistencia" style="font-weight:600; margin-bottom:5px; display:block;">Selecciona fecha:</label>
+                <input type="date" id="fecha-asistencia" style="margin-bottom: 1rem;" onchange="cargarAsistenciaPorFecha()">
+
                 <div id="cont-asistencia" style="margin-bottom: 1.5rem;">Cargando jóvenes...</div>
-                
+
                 <h4 style="margin-bottom: 5px;">Bitácora del día</h4>
-                <textarea id="acta-martes" rows="4" placeholder="¿Qué acuerdos o temas se trataron hoy?"></textarea>
+                <textarea id="acta-dia" rows="4" placeholder="¿Qué acuerdos o temas se trataron hoy?"></textarea>
                 <button class="btn-main" id="saveAsistBtn" onclick="guardarAsistencia()">
                     <i class="fas fa-cloud-upload-alt"></i> SUBIR A LA NUBE
                 </button>
             </div>
         </div>
 
+        <!-- --- FINANZAS --- -->
         <div id="tab-finanzas" class="tab-content hidden">
             <div class="glass-card" style="background: var(--db-blue); color: white; text-align: center; border: none;">
                 <p style="margin:0; opacity: 0.8; font-weight: 300;">Saldo en tiempo real</p>
@@ -201,18 +230,32 @@
             </div>
         </div>
 
-        <div id="tab-grupo" class="tab-content hidden">
-            <div class="glass-card">
-                <h3><i class="fas fa-user-plus"></i> Registrar Joven</h3>
-                <input id="j-nombre" placeholder="Nombre completo">
-                <input id="j-wa" type="tel" placeholder="WhatsApp">
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px">
-                    <input id="j-edad" type="number" placeholder="Edad">
-                    <input id="j-cumple" type="date">
-                </div>
-                <button class="btn-main" style="background: var(--db-grey)" onclick="addJoven()">GUARDAR</button>
-            </div>
+        <!-- --- GRUPO DE JÓVENES --- -->
+<!-- --- GRUPO DE JÓVENES --- -->
+<div id="tab-grupo" class="tab-content hidden">
+
+    <!-- FORMULARIO PARA REGISTRAR JOVEN -->
+    <div class="glass-card">
+        <h3><i class="fas fa-user-plus"></i> Registrar Joven</h3>
+        <input id="j-nombre" placeholder="Nombre completo">
+        <input id="j-wa" type="tel" placeholder="WhatsApp">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px">
+            <input id="j-edad" type="number" placeholder="Edad">
+            <input id="j-cumple" type="date">
         </div>
+        <button class="btn-main" style="background: var(--db-grey)" onclick="addJoven()">GUARDAR</button>
+    </div>
+
+    <!-- LISTADO DE JÓVENES -->
+    <div class="glass-card">
+        <h3><i class="fas fa-users"></i> Listado de Jóvenes</h3>
+        <div id="listado-jovenes">
+            <p>Cargando jóvenes...</p>
+        </div>
+    </div>
+
+</div>
+
     </div>
 
     <nav class="nav-bar">
@@ -224,178 +267,297 @@
 </div>
 
 <script>
-    const API_URL = "https://api2-5-kyaf.onrender.com"; 
-    let jovenesData = [];
-    let asistenciaEstado = {}; // Guardará {id_joven: {asistio: 1/0, motivo: ""}}
+const API_URL = "https://apis-x75r.onrender.com"; 
 
-    // --- LOGIN ---
-    async function checkLogin() {
-        const u = document.getElementById('user').value;
-        const p = document.getElementById('pass').value;
-        const btn = document.getElementById('loginBtn');
-        const error = document.getElementById('error-msg');
+window.addEventListener('DOMContentLoaded', () => {
+    const sesion = localStorage.getItem('usuarioLogeado');
+    if(sesion) {
+        document.getElementById('login-screen').style.display = "none";
+        document.getElementById('main-app').style.display = "block";
+        inicializarApp();
+    }
+});
 
-        if(!u || !p) return alert("Completa los campos");
-        btn.disabled = true;
-        btn.innerText = "CONECTANDO...";
+let jovenesData = [];
+let asistenciaEstado = {};
+let fechaSeleccionada = new Date().toISOString().split('T')[0];
 
-        try {
-            const res = await fetch(`${API_URL}/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ usuario: u, password: p })
-            });
-            const data = await res.json();
+// --- AUTENTICACIÓN ---
+function toggleAuth(type) {
+    if(type === 'register') {
+        document.getElementById('login-screen').style.display = "none";
+        document.getElementById('register-screen').style.display = "flex";
+    } else {
+        document.getElementById('register-screen').style.display = "none";
+        document.getElementById('login-screen').style.display = "flex";
+    }
+}
 
-            if(data.success) {
-                document.getElementById('login-screen').style.opacity = "0";
-                setTimeout(() => {
-                    document.getElementById('login-screen').style.display = "none";
-                    document.getElementById('main-app').style.display = "block";
-                    inicializarApp();
-                }, 500);
-            } else {
-                error.style.display = "block";
-                btn.disabled = false;
-                btn.innerText = "CONECTAR";
-            }
-        } catch (err) {
-            alert("Error de conexión con el servidor");
+async function ejecutarRegistro() {
+    const u = document.getElementById('reg-user').value;
+    const p = document.getElementById('reg-pass').value;
+    const btn = document.getElementById('regBtn');
+    if(!u || !p) return alert("Completa los campos");
+    btn.disabled = true;
+    btn.innerText = "REGISTRANDO...";
+    try {
+        const res = await fetch(`${API_URL}/usuarios`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario: u, password: p })
+        });
+        if(res.ok) {
+            alert("✅ Usuario creado. Ahora inicia sesión.");
+            toggleAuth('login');
+        } else alert("Error al registrar: El usuario podría ya existir.");
+    } catch(err) { alert("Error de red"); }
+    finally { btn.disabled = false; btn.innerText = "REGISTRARSE"; }
+}
+
+async function checkLogin() {
+    const u = document.getElementById('user').value.trim();
+    const p = document.getElementById('pass').value.trim();
+    const btn = document.getElementById('loginBtn');
+    const error = document.getElementById('error-msg');
+
+    // Limpiar mensaje de error previo
+    error.style.display = "none";
+
+    if(!u || !p) return alert("Completa los campos");
+
+    btn.disabled = true;
+    btn.innerText = "CONECTANDO...";
+
+    try {
+        const res = await fetch(`${API_URL}/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario: u, password: p })
+        });
+
+        const data = await res.json();
+
+        if(data.success) {
+            // Guardar sesión en localStorage
+            localStorage.setItem('usuarioLogeado', JSON.stringify({ usuario: u }));
+
+            // Animación de salida del login
+            document.getElementById('login-screen').style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById('login-screen').style.display = "none";
+                document.getElementById('main-app').style.display = "block";
+                inicializarApp();
+            }, 500);
+        } else {
+            error.style.display = "block";
+            error.innerText = "⚠️ Usuario o contraseña incorrectos";
             btn.disabled = false;
+            btn.innerText = "CONECTAR";
         }
+    } catch(err) {
+        console.error(err);
+        error.style.display = "block";
+        error.innerText = "⚠️ Error de servidor, intenta más tarde";
+        btn.disabled = false;
+        btn.innerText = "CONECTAR";
     }
+}
 
-    function inicializarApp() {
-        const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('fecha-actual').innerText = new Date().toLocaleDateString('es-ES', opciones);
-        cargarJovenes();
-        actualizarSaldo();
-    }
+// --- APP PRINCIPAL ---
+function inicializarApp() {
+    const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('fecha-actual').innerText = new Date().toLocaleDateString('es-ES', opciones);
+    document.getElementById('fecha-asistencia').value = fechaSeleccionada;
+    cargarJovenes();
+    actualizarSaldo();
+}
 
-    function switchTab(id, el) {
-        document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        document.getElementById(id).classList.remove('hidden');
-        el.classList.add('active');
-    }
+function switchTab(id, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).classList.remove('hidden');
+    el.classList.add('active');
+}
 
-    // --- GESTIÓN JÓVENES ---
-    async function cargarJovenes() {
-        try {
-            const res = await fetch(`${API_URL}/jovenes`);
-            jovenesData = await res.json();
-            renderAsistencia();
-        } catch (e) { console.error(e); }
-    }
+// --- JÓVENES ---
+async function cargarJovenes() {
+    try {
+        const res = await fetch(`${API_URL}/jovenes`);
+        jovenesData = await res.json();
+        asistenciaEstado = {};
+        jovenesData.forEach(j => asistenciaEstado[j.id_joven] = { asistio: null, motivo: "" });
+        renderAsistencia();
+    } catch(e) { console.error(e); }
+}
 
-    function renderAsistencia() {
-        const cont = document.getElementById('cont-asistencia');
-        cont.innerHTML = jovenesData.map(j => `
-            <div class="joven-item">
-                <div style="font-weight: 600; margin-bottom: 10px;">${j.nombre}</div>
-                <div style="display:flex; gap:10px;">
-                    <button onclick="marcar(${j.id_joven}, 1, this)" class="btn-asist">LLEGÓ</button>
-                    <button onclick="marcar(${j.id_joven}, 0, this)" class="btn-asist">FALTÓ</button>
-                </div>
-                <input type="text" id="motivo-${j.id_joven}" placeholder="Motivo de falta..." style="display:none; margin-top: 10px;">
+// --- RENDERIZAR LISTADO DE JÓVENES ---
+function renderListadoJovenes() {
+    const cont = document.getElementById('listado-jovenes');
+    if(!jovenesData.length) return cont.innerHTML = "<p>No hay jóvenes registrados.</p>";
+
+    cont.innerHTML = jovenesData.map(j => `
+        <div class="joven-item">
+            <strong>${j.nombre}</strong> (${j.edad} años)<br>
+            WhatsApp: ${j.whatsapp || '-'}<br>
+            Cumpleaños: ${j.cumple || '-'}
+        </div>
+    `).join('');
+}
+async function cargarJovenes() {
+    try {
+        const res = await fetch(`${API_URL}/jovenes`);
+        jovenesData = await res.json();
+        asistenciaEstado = {};
+        jovenesData.forEach(j => asistenciaEstado[j.id_joven] = { asistio: null, motivo: "" });
+
+        // Renderiza bitácora y listado
+        renderAsistencia();
+        renderListadoJovenes();
+
+    } catch(e) { console.error(e); }
+}
+
+async function addJoven() {
+    const n = document.getElementById('j-nombre').value;
+    const wa = document.getElementById('j-wa').value;
+    const edad = document.getElementById('j-edad').value;
+    const cumple = document.getElementById('j-cumple').value;
+    if(!n || !edad) return alert("Nombre y edad obligatorios");
+    try {
+        const res = await fetch(`${API_URL}/jovenes`, { 
+            method:'POST', 
+            headers:{'Content-Type':'application/json'}, 
+            body:JSON.stringify({nombre:n, whatsapp:wa, edad, cumple}) 
+        });
+        if(res.ok){
+            document.getElementById('j-nombre').value='';
+            document.getElementById('j-wa').value='';
+            document.getElementById('j-edad').value='';
+            document.getElementById('j-cumple').value='';
+
+            // Refresca bitácora y listado
+            cargarJovenes(); 
+            alert("✅ Joven registrado");
+        }
+        else alert("Error al registrar joven");
+    } catch(e){ alert("Error de red"); }
+}
+
+
+function renderAsistencia() {
+    const cont = document.getElementById('cont-asistencia');
+    if(!jovenesData.length) return cont.innerHTML = "<p>No hay jóvenes registrados.</p>";
+    cont.innerHTML = jovenesData.map(j => {
+        const estado = asistenciaEstado[j.id_joven].asistio;
+        const motivo = asistenciaEstado[j.id_joven].motivo || "";
+        return `
+        <div class="joven-item">
+            <div style="font-weight:600; margin-bottom:10px;">${j.nombre} (${j.edad} años)</div>
+            <div style="display:flex; gap:10px; margin-bottom:5px;">
+                <button onclick="marcar(${j.id_joven}, 1, this)" class="btn-asist ${estado===1?'active-llego':''}">LLEGÓ</button>
+                <button onclick="marcar(${j.id_joven}, 0, this)" class="btn-asist ${estado===0?'active-falto':''}">FALTÓ</button>
             </div>
-        `).join('');
-    }
+            <input type="text" id="motivo-${j.id_joven}" placeholder="Motivo de falta..." style="display:${estado===0?'block':'none'}; margin-top:5px;" value="${motivo}">
+        </div>`;
+    }).join('');
+}
 
-    function marcar(id, asistio, btn) {
-        asistenciaEstado[id] = { asistio: asistio, motivo: "" };
-        const parent = btn.parentElement;
-        parent.querySelectorAll('button').forEach(b => b.classList.remove('active-llego', 'active-falto'));
-        btn.classList.add(asistio ? 'active-llego' : 'active-falto');
-        document.getElementById(`motivo-${id}`).style.display = asistio ? "none" : "block";
-    }
+function marcar(id, asistio, btn) {
+    asistenciaEstado[id].asistio = asistio;
+    const parent = btn.parentElement;
+    parent.querySelectorAll('button').forEach(b => b.classList.remove('active-llego','active-falto'));
+    btn.classList.add(asistio ? 'active-llego' : 'active-falto');
+    document.getElementById(`motivo-${id}`).style.display = asistio ? "none" : "block";
+}
 
-    async function guardarAsistencia() {
-        const acta = document.getElementById('acta-martes').value;
-        const ids = Object.keys(asistenciaEstado);
-        
-        if(ids.length === 0) return alert("Marca la asistencia primero");
+async function guardarAsistencia() {
+    const acta = document.getElementById('acta-dia').value;
+    const ids = Object.keys(asistenciaEstado);
+    if(ids.length === 0) return alert("Marca la asistencia primero");
 
-        const asistenciasDetalle = ids.map(id => ({
-            id_joven: id,
-            asistio: asistenciaEstado[id].asistio,
-            motivo: document.getElementById(`motivo-${id}`).value || ""
-        }));
+    const asistenciasDetalle = ids.map(id => ({
+        id_joven: id,
+        fecha: fechaSeleccionada,
+        asistio: asistenciaEstado[id].asistio,
+        motivo: document.getElementById(`motivo-${id}`).value || ""
+    }));
 
-        const payload = {
-            acta: acta,
-            total_asistentes: asistenciasDetalle.filter(a => a.asistio === 1).length,
-            asistencias: asistenciasDetalle
-        };
+    const payload = { acta: acta, total_asistentes: asistenciasDetalle.filter(a=>a.asistio===1).length, asistencias: asistenciasDetalle };
 
-        const btn = document.getElementById('saveAsistBtn');
-        btn.disabled = true;
-        btn.innerText = "SUBIENDO...";
+    const btn = document.getElementById('saveAsistBtn');
+    btn.disabled = true; btn.innerText = "SUBIENDO...";
 
-        try {
-            const res = await fetch(`${API_URL}/asistencia`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if(res.ok) {
-                alert("🚀 Datos guardados en la nube");
-                location.reload();
-            }
-        } catch(e) { alert("Error al guardar"); }
-    }
+    try {
+        const res = await fetch(`${API_URL}/asistencia`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+        if(res.ok) { alert("✅ Asistencia guardada correctamente"); document.getElementById('acta-dia').value = ""; }
+        else alert("Error al guardar asistencia");
+    } catch(e) { alert("Error de red"); }
+    finally { btn.disabled = false; btn.innerText = "SUBIR A LA NUBE"; }
+}
 
-    // --- FINANZAS ---
-    async function addFinanza() {
-        const monto = document.getElementById('f-monto').value;
-        const desc = document.getElementById('f-detalle').value;
-        if(!monto || !desc) return alert("Completa los datos");
+async function addJoven() {
+    const n = document.getElementById('j-nombre').value;
+    const wa = document.getElementById('j-wa').value;
+    const edad = document.getElementById('j-edad').value;
+    const cumple = document.getElementById('j-cumple').value;
+    if(!n || !edad) return alert("Nombre y edad obligatorios");
+    try {
+        const res = await fetch(`${API_URL}/jovenes`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nombre:n, whatsapp:wa, edad, cumple}) });
+        if(res.ok){ document.getElementById('j-nombre').value=''; document.getElementById('j-wa').value=''; document.getElementById('j-edad').value=''; document.getElementById('j-cumple').value=''; cargarJovenes(); alert("✅ Joven registrado"); }
+        else alert("Error al registrar joven");
+    } catch(e){ alert("Error de red"); }
+}
 
-        const payload = {
-            tipo: document.getElementById('f-tipo').value,
-            monto: monto,
-            descripcion: desc
-        };
-
-        await fetch(`${API_URL}/finanzas`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
+// --- FINANZAS ---
+async function addFinanza() {
+    const tipo = document.getElementById('f-tipo').value;
+    const monto = parseFloat(document.getElementById('f-monto').value);
+    const detalle = document.getElementById('f-detalle').value;
+    if(!monto) return alert("Ingresa monto válido");
+    try {
+        await fetch(`${API_URL}/finanzas`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({tipo,monto,detalle}) });
+        document.getElementById('f-monto').value=''; document.getElementById('f-detalle').value='';
         actualizarSaldo();
-        document.getElementById('f-monto').value = "";
-        document.getElementById('f-detalle').value = "";
-        alert("💰 Registrado");
-    }
+        alert("✅ Movimiento registrado");
+    } catch(e){ alert("Error de red"); }
+}
 
-    async function actualizarSaldo() {
-        try {
-            const res = await fetch(`${API_URL}/finanzas`);
-            const data = await res.json();
-            let saldo = 0;
-            data.forEach(f => saldo += (f.tipo === 'ingreso' ? parseFloat(f.monto) : -parseFloat(f.monto)));
-            document.getElementById('saldo-total').innerText = `$${saldo.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
-        } catch(e) {}
-    }
+async function actualizarSaldo() {
+    try{
+        const res = await fetch(`${API_URL}/finanzas`);
+        const data = await res.json();
+        const saldo = data.reduce((acc,m)=> m.tipo==='ingreso'? acc+m.monto : acc-m.monto, 0);
+        document.getElementById('saldo-total').innerText = `$${saldo.toFixed(2)}`;
+    } catch(e){ console.error(e); }
+}
 
-    async function addJoven() {
-        const payload = {
-            nombre: document.getElementById('j-nombre').value,
-            whatsapp: document.getElementById('j-wa').value,
-            edad: document.getElementById('j-edad').value,
-            fecha_nacimiento: document.getElementById('j-cumple').value
-        };
-        await fetch(`${API_URL}/jovenes`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        alert("✅ Registrado");
-        cargarJovenes();
-    }
+// --- LOGOUT ---
+function logout() {
+    // Eliminar usuario logueado de localStorage
+    localStorage.removeItem('usuarioLogeado');
 
-    function logout() { if(confirm("¿Cerrar sesión?")) location.reload(); }
+    // Ocultar app principal
+    document.getElementById('main-app').style.display = "none";
+
+    // Mostrar login
+    const loginScreen = document.getElementById('login-screen');
+    loginScreen.style.display = "flex";
+    loginScreen.style.opacity = "1";
+
+    // Limpiar campos y mensajes de error
+    document.getElementById('user').value = '';
+    document.getElementById('pass').value = '';
+    const error = document.getElementById('error-msg');
+    error.style.display = "none";
+
+    // Reactivar botón de login
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = false;
+    btn.innerText = "CONECTAR";
+}
+
+// --- FECHA ASISTENCIA ---
+function cargarAsistenciaPorFecha() { fechaSeleccionada = document.getElementById('fecha-asistencia').value; renderAsistencia(); }
 </script>
-
 </body>
 </html>
